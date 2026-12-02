@@ -43,7 +43,7 @@ If you allow it, Clearer Breath uses Apple’s HealthKit framework. You can refu
 
 The App requests:
 
-- **Heart rate (read).** During a guided session, the Apple Watch companion can read your heart rate so the iPhone can show it live and chart it with that session, including a short period after the session when a stored trace is not already kept. After a session, the iPhone may also read heart-rate samples already in Health for that window, only to draw the same chart if no stored trace is available. Heart rate is used for this display and, when captured from the Watch during the session, is saved with that session so you can see it later. It is not used to score, diagnose, or rank you.
+- **Heart rate (read).** During a guided session, the Apple Watch companion can read your heart rate so the iPhone can show it live and chart it with that session, including a short period after the session when a stored trace is not already kept. After a session, the iPhone may also read heart-rate samples already in Health for that window, only to draw the same chart if no stored trace is available. Heart rate is used for this display and, when captured from the Watch during the session, is saved with that session so you can see it later. It is not used to score, diagnose, or rank you. If you have Clearer Breath Plus, the App can also show a weekly look at the typical start and end of your sessions, worked out on this iPhone from those stored readings when you open the page. That weekly look is not stored separately, is not synced to iCloud, is not written to Apple Health, and is not sent to us.
 - **Workouts (write permission).** Starting a continuous heart-rate read on Apple Watch requires a HealthKit mind-and-body workout session. The Watch companion requests permission to share workout data for that purpose. When the session ends, the workout is discarded and is **not** saved to the Health app. Clearer Breath does not write heart-rate samples, mindful minutes, or other Health records of its own.
 
 These uses are consistent with the permission text in the App:
@@ -76,7 +76,6 @@ Sessions and preferences are stored in a local SwiftData file on your iPhone (Cl
 
 Heart-rate readings kept with a session, and anything the App works out from them (such as the “Your holds” chart), are stored in a separate file on your iPhone that does not sync to iCloud and is excluded from iCloud and computer backups. If you delete the App, change phones, or restore from a backup, this heart-rate history does not come with you.
 
-<!-- Counsel note (not for publication): if engineering does not exclude the HR file from backups, delete “and is excluded from iCloud and computer backups” and “or restore from a backup”. -->
 
 ### iCloud (optional): session details
 
@@ -141,13 +140,14 @@ We do not use this information to train general-purpose models, to advertise, or
 
 Sessions remain until you delete them or delete the App’s data.
 
+You can delete everything the App stores, on this device and in your iCloud, with Delete all data in Settings. If you started a friend group, Delete all data also ends that group for everyone in it. If you joined a group you did not start, Delete all data removes you from that group and deletes your shared record; the group continues for everyone else.
+
 - **One session:** on the home screen, swipe a session and delete it. If iCloud sync is on, that deletion should sync to your other devices.
 - **The App on a device:** delete the App, or offload it and then delete its data, in iOS Settings.
 - **iCloud copies:** turning off iCloud for the App or deleting the App on one device may not erase session details already in your iCloud account. To remove them, open Settings, tap your name, then iCloud, and manage the App’s stored data. Heart-rate history is never in iCloud; deleting the App removes it.
 - **Health permissions:** Settings > Health > Data Access & Devices > Clearer Breath (or Breath Dev on test builds).
 - **Ask us:** email hello@noknock.co and we will help as far as we can. Because session data lives on your devices and in your iCloud account, we cannot reach into those stores ourselves. We can delete any email you sent us.
 
-<!-- Counsel note (not for publication): engineering should confirm the exact Settings path on iOS 26 and 27 before publishing. -->
 
 ## 7. Children’s privacy
 
