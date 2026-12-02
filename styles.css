@@ -1,0 +1,181 @@
+/* Clearer Breath legal/support pages.
+   Dawn Sky palette + Three arcs icon. Zilla Slab is self-hosted (OFL 1.1);
+   no third-party requests. Body copy stays on the system font stack. */
+@font-face {
+  font-family: "Zilla Slab";
+  src: url("fonts/ZillaSlab-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Zilla Slab";
+  src: url("fonts/ZillaSlab-Light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg: #E7F0F7;
+  --bg-mid: #D9E6F0;
+  --bg-end: #CDDCE8;
+  --ink: #1C3344;
+  --muted: #3E5A6C;
+  --accent: #2A5A72;
+  --accent-soft: #D9E6F0;
+  --line: #B7C7D4;
+  --card: #F6FAFD;
+  --warn: #7c2d12;
+  --warn-bg: #fff4e8;
+  --warn-line: #f3d5b5;
+  --radius: 16px;
+  --max: 44rem;
+  --display: "Zilla Slab", "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: linear-gradient(180deg, var(--bg) 0%, var(--bg-mid) 48%, var(--bg-end) 100%);
+  background-attachment: fixed;
+  color: var(--ink);
+  font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+a { color: var(--accent); text-underline-offset: 0.15em; }
+a:hover { text-decoration-thickness: 2px; }
+
+.wrap { max-width: var(--max); margin: 0 auto; padding: 1.25rem 1.25rem 4rem; }
+
+header.site {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding: 0.5rem 0 1.25rem;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 2rem;
+}
+header.site .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 1.2rem;
+}
+header.site .brand-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 22.5%;
+  display: block;
+  flex: 0 0 auto;
+}
+nav.site { display: flex; flex-wrap: wrap; gap: 0.85rem 1.15rem; }
+nav.site a { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
+nav.site a:hover, nav.site a[aria-current="page"] { color: var(--ink); text-decoration: underline; }
+
+h1, h2, h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  color: var(--ink);
+}
+h1 { font-size: 2rem; line-height: 1.2; letter-spacing: -0.03em; margin: 0 0 0.5rem; }
+h2 { font-size: 1.3rem; letter-spacing: -0.02em; margin: 2.25rem 0 0.6rem; }
+h3 { font-size: 1.1rem; margin: 1.5rem 0 0.4rem; }
+p, li { color: var(--ink); }
+.lede, .meta { color: var(--muted); }
+.meta { font-size: 0.95rem; margin-bottom: 1.75rem; }
+
+.hero { margin: 0 0 1.75rem; }
+.hero-icon {
+  width: 96px;
+  height: 96px;
+  border-radius: 22.5%;
+  display: block;
+  margin: 0 0 1.1rem;
+  box-shadow: 0 10px 28px rgba(28, 51, 68, 0.18);
+}
+.hero h1 { margin-bottom: 0.4rem; }
+.hero .lede { margin: 0; font-size: 1.05rem; }
+
+ul, ol { padding-left: 1.25rem; }
+li { margin: 0.35rem 0; }
+li > ul { margin-top: 0.25rem; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.15rem 1.2rem;
+}
+.cards { display: grid; gap: 0.9rem; margin: 1.5rem 0 2rem; }
+@media (min-width: 640px) {
+  .cards { grid-template-columns: 1fr 1fr; }
+  .cards .span-2 { grid-column: 1 / -1; }
+}
+
+.card h2 { margin-top: 0; }
+.card p:last-child { margin-bottom: 0; }
+
+.notice, .draft {
+  border-radius: var(--radius);
+  padding: 1rem 1.1rem;
+  margin: 0 0 1.75rem;
+}
+.draft {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-line);
+  color: var(--warn);
+  font-size: 0.95rem;
+}
+.notice {
+  background: var(--accent-soft);
+  border: 1px solid var(--line);
+}
+
+.faq details {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  margin: 0.65rem 0;
+}
+.faq summary {
+  cursor: pointer;
+  font-weight: 600;
+  list-style: none;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: "+";
+  float: right;
+  font-weight: 500;
+  color: var(--muted);
+}
+.faq details[open] summary::after { content: "–"; }
+.faq details p:last-child { margin-bottom: 0.2rem; }
+
+footer.site {
+  margin-top: 3rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+footer.site nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin-bottom: 0.6rem; }
+
+.placeholder { background: #fde68a; color: #78350f; padding: 0 0.15em; border-radius: 3px; }
+
+@media (max-width: 399px) {
+  h1 { font-size: 1.7rem; }
+  body { font-size: 16px; }
+  .hero-icon { width: 80px; height: 80px; }
+}
