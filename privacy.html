@@ -38,7 +38,6 @@
     </ul>
     <p><strong>Do Not Track:</strong> the App and this website do not track you across third-party sites or services, so they respond to browser Do Not Track signals in the same way: no tracking occurs.</p>
     <p>This website is a static site. Our hosting provider may process technical data such as IP addresses to deliver and secure it; we do not use cookies or analytics.</p>
-    <!-- Counsel note (not for publication): engineering should confirm that GitHub Pages and the final host set no cookies. -->
 
     <h2>2. Information the App stores</h2>
 
@@ -88,7 +87,6 @@
 
     <h3>On your iPhone only: heart rate</h3>
     <p>Heart-rate readings kept with a session, and anything the App works out from them (such as the “Your holds” chart), are stored in a separate file on your iPhone that does not sync to iCloud and is excluded from iCloud and computer backups. If you delete the App, change phones, or restore from a backup, this heart-rate history does not come with you.</p>
-    <!-- Counsel note (not for publication): if engineering does not exclude the HR file from backups, delete “and is excluded from iCloud and computer backups” and “or restore from a backup”. -->
 
     <h3>iCloud (optional): session details</h3>
     <p>If iCloud is on for the App, session details (time, style, duration, and breath-hold lengths) and your breathing preferences sync through CloudKit in <strong>your private iCloud database</strong>, container <code>iCloud.com.noknockllc.clearer.breath</code>, so the same history appears on your other devices. Apple operates iCloud. We do not receive a copy of this data and cannot browse, export, or restore it.</p>
@@ -131,6 +129,7 @@
 
     <h2>6. Retention and deletion</h2>
     <p>Sessions remain until you delete them or delete the App’s data.</p>
+    <p>You can delete everything the App stores, on this device and in your iCloud, with Delete all data in Settings. If you started a friend group, Delete all data also ends that group for everyone in it. If you joined a group you did not start, Delete all data removes you from that group and deletes your shared record; the group continues for everyone else.</p>
     <ul>
       <li><strong>One session:</strong> on the home screen, swipe a session and delete it. If iCloud sync is on, that deletion should sync to your other devices.</li>
       <li><strong>The App on a device:</strong> delete the App, or offload it and then delete its data, in iOS Settings.</li>
@@ -138,7 +137,6 @@
       <li><strong>Health permissions:</strong> Settings &gt; Health &gt; Data Access &amp; Devices &gt; Clearer Breath (or Breath Dev on test builds).</li>
       <li><strong>Ask us:</strong> email <a href="mailto:hello@noknock.co">hello@noknock.co</a> and we will help as far as we can. Because session data lives on your devices and in your iCloud account, we cannot reach into those stores ourselves. We can delete any email you sent us.</li>
     </ul>
-    <!-- Counsel note (not for publication): engineering should confirm the exact Settings path on iOS 26 and 27 before publishing. -->
 
     <h2>7. Children’s privacy</h2>
     <p>The App is intended for adults 18 and older and is not directed at children or teens. The App does not collect personal information from anyone. If we learn that someone under 18 has emailed us, we will delete that email and any reply records we no longer need. Parents can contact <a href="mailto:hello@noknock.co">hello@noknock.co</a>.</p>
