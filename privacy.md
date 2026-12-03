@@ -12,7 +12,7 @@ This policy describes how NoKnock LLC (“we,” “us”) handles information i
 
 - The App does not create an account and does not require your name, email, or password to use it. If you choose “Breathe with friends,” you pick a display name for that group.
 - There are no third-party analytics, advertising, or crash-reporting SDKs in the App we reviewed.
-- If you buy Clearer Breath Plus, Apple processes the payment through In-App Purchase. We do not receive your payment card or bank details, and we do not operate a server that stores your receipts or purchase history.
+- If you choose “Breathe with friends,” only a display name, a weekly goal, and day counts go to the people in your group, through a private iCloud share you control. Heart rate and how a session felt are never shared.
 - We do not sell your information, and we do not use HealthKit data or other health or fitness information for advertising or marketing.
 - Guided sessions you log (time, style, duration, and breath-hold lengths) are stored on your device and, if iCloud is on for the App, sync through **your** iCloud account using Apple’s CloudKit private database. **Heart-rate readings are kept only on your iPhone. They are never stored in iCloud and are excluded from device backups.** We do not operate a server that receives any of this data, and Apple’s private-database design does not give us access to your iCloud data.
 - Apple Watch heart rate is read through HealthKit so it can be shown and kept with that session. The temporary mind-and-body workout used to read heart rate is discarded and is not saved to the Health app.
@@ -30,12 +30,15 @@ When you run or manually log a breathing session, the App stores:
 - when the session started and when you logged it;
 - the breathing style (for example box, 4-7-8, resonant, physiological sigh, or rounds-and-holds);
 - how long the session lasted;
+- how many guided breaths you completed, which count toward the daily ring;
 - breath-hold lengths and when each hold began, when those apply;
 - an optional note that a session was handed over from the separate Clearer app, if you also use that app on the same iPhone.
 
 The App also stores your preferences, such as the last style and timer settings you used. Those preferences sync with your sessions as described below.
 
-**Calmer Breathing (Plus).** If you use the Calmer Breathing program, the App keeps your progress on this iPhone only: the steps you finished, the practice time and plan you chose, your answers to the short check questions, simple facts about the program sessions, and whether you told the App you felt light-headed so it can shorten the next step. This is not stored in iCloud, is not sent to us, and is removed by “Delete all data.”
+**Calmer Breathing.** If you use the Calmer Breathing course, the App stores which steps you finished (the step, the day, and the skill) and a one-word status for each skill (new, practicing, or can do). Those two records sync through your private iCloud with your sessions if iCloud is on for the App. The rest stays on this iPhone only. It is not synced to iCloud and is not sent to us: the practice time and plan you chose, your answers to the short check questions, simple facts about the course sessions, and whether you told the App you felt light-headed so it can shorten the next step. “Delete all data” removes all of it.
+
+**How a session felt.** If you answer the short questions about how you feel before or after a session, your answers are kept on this iPhone only, in the same on-device file as heart-rate traces. They are not synced to iCloud, are excluded from device backups, are not sent to us, and are removed by “Delete all data.”
 
 ### Health and HealthKit data
 
@@ -43,7 +46,7 @@ If you allow it, Clearer Breath uses Apple’s HealthKit framework. You can refu
 
 The App requests:
 
-- **Heart rate (read).** During a guided session, the Apple Watch companion can read your heart rate so the iPhone can show it live and chart it with that session, including a short period after the session when a stored trace is not already kept. After a session, the iPhone may also read heart-rate samples already in Health for that window, only to draw the same chart if no stored trace is available. Heart rate is used for this display and, when captured from the Watch during the session, is saved with that session so you can see it later. It is not used to score, diagnose, or rank you. If you have Clearer Breath Plus, the App can also show a weekly look at the typical start and end of your sessions, worked out on this iPhone from those stored readings when you open the page. That weekly look is not stored separately, is not synced to iCloud, is not written to Apple Health, and is not sent to us.
+- **Heart rate (read).** During a guided session, the Apple Watch companion can read your heart rate so the iPhone can show it live and chart it with that session, including a short period after the session when a stored trace is not already kept. After a session, the iPhone may also read heart-rate samples already in Health for that window, only to draw the same chart if no stored trace is available. Heart rate is used for this display and, when captured from the Watch during the session, is saved with that session so you can see it later. It is not used to score, diagnose, or rank you.
 - **Workouts (write permission).** Starting a continuous heart-rate read on Apple Watch requires a HealthKit mind-and-body workout session. The Watch companion requests permission to share workout data for that purpose. When the session ends, the workout is discarded and is **not** saved to the Health app. Clearer Breath does not write heart-rate samples, mindful minutes, or other Health records of its own.
 
 These uses are consistent with the permission text in the App:
@@ -57,11 +60,14 @@ HealthKit access is optional. Guided breathing works without it; you will simply
 
 The App remembers, in on-device preferences (UserDefaults), things such as whether tones, haptics, voice cues, Watch heart rate, and a plain visual are turned on, sound volume, and the background sound for each style. These settings stay on that device and are not part of the iCloud session store.
 
+### Reminders, widget, and badges
+
+If you set up reminders, the App stores their times, days, session style, and the words you pick or type on this iPhone only, and asks iOS to show them as local notifications. They are not sent to us or synced. Words you type start out hidden from the notification text, and you can choose to hide or show the words for any reminder. The Home Screen widget reads a small file in an on-device App Group (your last style, today’s practice time, daily ring progress, and a few start shortcuts). Badges you have earned and which Learn lessons you opened are kept in on-device preferences. None of this leaves your device. “Delete all data” clears it.
+
 ### What we do not collect
 
 - No account, email, phone number, or password is required to use the App. If you choose “Breathe with friends,” you pick a display name (up to 20 characters) that is shared only with your group, as described below. If you email hello@noknock.co, we will have whatever you send and the address you use.
 - No advertising identifiers, analytics, crash-reporting SDKs, or third-party tracking libraries.
-- We do not receive your payment card number, bank account number, or other payment-method details. Purchases go through Apple’s In-App Purchase, as described below.
 - No microphone recording (audio is playback only: cues, voice, and soundscapes).
 - No camera or photo library access in Clearer Breath.
 - The App does not read your workouts or mindful minutes from Health for its own timeline. (Shared code for the separate Clearer app can do that; Clearer Breath’s screens do not.)
@@ -81,17 +87,9 @@ Heart-rate readings kept with a session, and anything the App works out from the
 
 If iCloud is on for the App, session details (time, style, duration, and breath-hold lengths) and your breathing preferences sync through CloudKit in **your private iCloud database**, container `iCloud.com.noknockllc.clearer.breath`, so the same history appears on your other devices. Apple operates iCloud. We do not receive a copy of this data and cannot browse, export, or restore it.
 
-### Purchases (Apple In-App Purchase)
-
-If you buy Clearer Breath Plus, Apple takes the payment through In-App Purchase. We do not receive your payment card number, bank account number, or other payment details. We also do not receive your name, Apple ID, or email address from Apple because of a purchase.
-
-On your iPhone, the App uses Apple’s StoreKit to show the current price, to start or restore a purchase, to check whether Plus is active, and to open Apple’s subscription settings. The App keeps that Plus status in memory while it runs and asks StoreKit again each time. It does not save it in iCloud or send it to us. We do not operate a server that receives or stores your receipts, transaction identifiers, or purchase history. We do not use a third-party purchase or analytics service.
-
-Apple keeps its own records of your purchases, which you can see in your Apple ID settings. If you use Family Sharing, Apple decides who in your family group can use Plus; we cannot see your family group. Apple provides us with sales and subscription totals that do not identify you. Deleting the App or using “Delete all data” does not cancel a subscription; you cancel in your Apple ID settings (see our Terms).
-
 ### Apple Watch
 
-The Watch app does not keep a session history of its own. While a guided session is running on the iPhone, the Watch may start a mind-and-body session, read heart rate, and send each reading to the iPhone over HealthKit’s workout-mirroring connection. When the session ends, the Watch discards the workout. If the iPhone and Watch are out of range or the iPhone app is no longer running, the Watch ends the session and does not keep the readings.
+The Watch app does not keep a session history of its own. While a guided session is running on the iPhone, the Watch may start a mind-and-body session, read heart rate, and send each reading to the iPhone over HealthKit’s workout-mirroring connection. When the session ends, the Watch discards the workout. If the iPhone and Watch are out of range or the iPhone app is no longer running, the Watch ends the session and does not keep the readings. If you tap a reminder on your Watch, the Watch passes the session style and length to your iPhone through Apple’s Watch connection so the session can start there.
 
 ### The separate Clearer app, on the same iPhone
 
@@ -103,11 +101,13 @@ If you contact us, we use your message only to reply and to handle your request,
 
 ### Optional: breathing with a group
 
-If you choose “Breathe with friends,” you can start a small group of up to five people, including you. This is off until you start it. The organizer adds each person by that person’s Apple ID email or phone number in Apple’s iCloud sharing sheet. There is no open invite link. Each person in the group can see everyone else’s display name (up to 20 characters), the weekly goal, how many days that person has done a qualifying breathing session this week, and whether they have done one today. We do not share session length, breathing style, heart rate, how a session felt, or your history.
+If you choose “Breathe with friends,” you can start a small group of up to five people, including you. This is off until you start it. The organizer adds each person by that person’s Apple ID email or phone number in Apple’s iCloud sharing sheet. There is no open invite link. Each person in the group can see everyone else’s display name (up to 20 characters), the weekly goal, how many days that person has done a qualifying breathing session this week, whether they have done one today, and when they joined. We do not share session length, breathing style, heart rate, how a session felt, or your history.
 
 Sharing uses Apple iCloud’s CloudKit sharing. The records live in the organizer’s private iCloud database, in a private share, and are opened only to the people the organizer adds and who accept. NoKnock LLC cannot read this data. Apple operates iCloud under Apple’s privacy policy. In addition to the display name you choose, Apple’s sharing system may show others in the group the email or phone number used to invite someone, and the name on that person’s iCloud / Apple ID account.
 
 You can leave at any time. The organizer can also remove someone. Leaving or being removed deletes your shared record so the others no longer see your days, and does not delete your own session history or heart-rate traces. If the person who originally started the group leaves the group or deletes all data in the App, the group ends for everyone, because the shared records live in that person’s iCloud and CloudKit cannot transfer ownership. Stopping or deleting a group does not change anything in the Health app.
+
+If you report a display name, the App opens an email to us that includes only the name shown. It does not notify the group and does not send heart rate or your session history.
 
 You should only add people you know. Clearer Breath does not offer a public feed, a people search, an open invite link, or in-app chat.
 
@@ -130,7 +130,7 @@ We use the information described above only to:
 - run guided breathing and remember your settings;
 - show your session history and, when available, heart rate beside a session, including a simple description of recent hold shapes;
 - sync session details (not heart rate) across your devices, if iCloud is on for the App;
-- if you choose “Breathe with friends,” let you share only the four fields described above with the people in your group, through a private iCloud share;
+- if you choose “Breathe with friends,” let you share only the details described above with the people in your group, through a private iCloud share;
 - hand breathing session metadata to or from Clearer on the same device, if you use both apps;
 - respond if you email us, including if you report a display name in a group.
 
@@ -170,10 +170,10 @@ If we change this policy, we will update the effective date here and, when the c
 
 This section is our consumer health data privacy policy.
 
-- **What:** heart rate from Apple Health and Apple Watch, read only if you turn on Watch heart rate and grant Health permission. We also treat session details (style, duration, breath-hold lengths) as health-related.
+- **What:** heart rate from Apple Health and Apple Watch, read only if you turn on Watch heart rate and grant Health permission. We also treat session details (style, duration, breath-hold lengths) and your answers about how a session felt as health-related. The answers about how a session felt stay on your iPhone.
 - **Source:** you, your Apple Watch, and Apple Health on your iPhone.
-- **Purpose and processing:** to show your heart rate during a session and chart it with that session, entirely on your device. We do not receive this data.
-- **Sharing:** we do not share or sell consumer health data with any third party or affiliate. If you choose “Breathe with friends,” you direct a private iCloud share, to the people in your group, of only four fields: display name, weekly goal, how many days you have done a qualifying breathing session this week, and whether you have done one today. Heart rate is never shared and is never synced to iCloud. Apple stores synced session details, and any group records you choose to share, in a private iCloud account on your behalf.
+- **Purpose and processing:** to show your heart rate during a session and chart it with that session, and to show how a session felt, entirely on your device. We do not receive this data.
+- **Sharing:** we do not share or sell consumer health data with any third party or affiliate. If you choose “Breathe with friends,” you direct a private iCloud share, to the people in your group, of only these details: display name, weekly goal, how many days you have done a qualifying breathing session this week, whether you have done one today, and when you joined. Heart rate and how a session felt are never shared and are never synced to iCloud. Apple stores synced session details, and any group records you choose to share, in a private iCloud account on your behalf.
 - **Your rights:** you can stop collection at any time in Settings > Health > Data Access & Devices > Clearer Breath, and delete sessions in the App. To ask about or delete any data we hold (emails), contact hello@noknock.co. To appeal, reply with “Privacy appeal.”
 - **Tracking:** no third party collects information about you across apps or websites through the App or this site.
 - **Changes:** see “Changes” above. Effective date: December 2, 2026.
